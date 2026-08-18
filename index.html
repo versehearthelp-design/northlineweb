@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northline Web — Websites built where you live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2620;
+    --paper:#EAE7DE;
+    --paper-card:#F4F2EA;
+    --pine:#2E4A3D;
+    --pine-dark:#20342A;
+    --lake:#4C6B74;
+    --rust:#9C4A2E;
+    --line:#C9C4B4;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Spectral', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(234,231,222,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Spectral', serif;
+    font-weight:600;
+    font-size:1.15rem;
+  }
+  .brand-mark{width:26px;height:26px;flex-shrink:0;}
+  nav.links{
+    display:flex;
+    gap:28px;
+    font-size:0.92rem;
+  }
+  nav.links a{
+    text-decoration:none;
+    color:var(--ink);
+    opacity:0.75;
+    transition:opacity 0.2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{opacity:1;}
+  .cta-btn{
+    display:inline-block;
+    background:var(--pine);
+    color:var(--paper-card);
+    padding:11px 20px;
+    border-radius:2px;
+    text-decoration:none;
+    font-size:0.9rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+    border:1px solid var(--pine);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .cta-btn:hover, .cta-btn:focus-visible{
+    background:transparent;
+    color:var(--pine);
+  }
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 40px;
+    position:relative;
+  }
+  .coord{
+    font-size:0.82rem;
+    color:var(--lake);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .coord::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--rust);
+    display:inline-block;
+  }
+  h1.headline{
+    font-size:clamp(2.4rem, 5.2vw, 4rem);
+    line-height:1.05;
+    max-width:14ch;
+    margin-bottom:24px;
+  }
+  h1.headline em{
+    font-style:italic;
+    color:var(--pine);
+  }
+  .sub{
+    max-width:46ch;
+    font-size:1.08rem;
+    line-height:1.55;
+    color:var(--ink);
+    opacity:0.82;
+    margin-bottom:34px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:56px;
+    flex-wrap:wrap;
+  }
+  .ghost-link{
+    text-decoration:none;
+    font-size:0.92rem;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+
+  /* topo / northline animation */
+  .horizon-wrap{
+    position:relative;
+    width:100%;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(46,74,61,0.04), rgba(46,74,61,0.09));
+  }
+  .horizon-svg{width:100%;height:auto;display:block;}
+  .draw-path{
+    stroke-dasharray:2000;
+    stroke-dashoffset:2000;
+    animation:draw 2.6s ease forwards 0.2s;
+  }
+  .draw-path.delay{animation-delay:0.6s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .compass{
+    transform-origin:center;
+    animation:settle 1.8s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes settle{
+    0%{transform:rotate(-35deg);opacity:0;}
+    60%{opacity:1;}
+    100%{transform:rotate(0deg);opacity:1;}
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .eyebrow{
+    font-size:0.78rem;
+    color:var(--lake);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:14px;
+  }
+  section{padding:88px 0;}
+  section.contrast{
+    background:var(--paper-card);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .section-head{
+    max-width:52ch;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    line-height:1.15;
+    margin-bottom:16px;
+  }
+  .section-head p{
+    font-size:1rem;
+    line-height:1.6;
+    opacity:0.78;
+  }
+
+  /* ---------- WHY / CONTRAST GRID ---------- */
+  .contrast-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .contrast-card{
+    background:var(--paper);
+    padding:32px 28px;
+  }
+  .contrast-card h3{
+    font-size:1.05rem;
+    margin-bottom:12px;
+    font-weight:500;
+  }
+  .contrast-card p{
+    font-size:0.92rem;
+    line-height:1.55;
+    opacity:0.75;
+    margin:0;
+  }
+  .contrast-card .tag{
+    display:inline-block;
+    font-size:0.72rem;
+    padding:3px 9px;
+    border-radius:2px;
+    margin-bottom:16px;
+    letter-spacing:0.03em;
+  }
+  .tag.gray{background:#DCD8C9;color:var(--ink);}
+  .tag.gray2{background:#D3CFC0;color:var(--ink);}
+  .tag.pine{background:var(--pine);color:var(--paper-card);}
+
+  /* ---------- PRICING / WAYPOINTS ---------- */
+  .line-track{
+    position:relative;
+    padding-top:10px;
+  }
+  .line-track::before{
+    content:"";
+    position:absolute;
+    top:60px;
+    left:0;
+    right:0;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px);
+    opacity:0.35;
+  }
+  .waypoints{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:40px;
+    position:relative;
+  }
+  .waypoint{position:relative;}
+  .waypoint-dot{
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--rust);
+    border:3px solid var(--paper);
+    box-shadow:0 0 0 1px var(--rust);
+    position:absolute;
+    top:55px;
+    left:0;
+  }
+  .waypoint-label{
+    font-size:0.78rem;
+    color:var(--lake);
+    margin-bottom:6px;
+  }
+  .waypoint h3{
+    font-size:1.3rem;
+    margin:96px 0 8px;
+  }
+  .price{
+    font-size:1.6rem;
+    color:var(--pine);
+    margin-bottom:18px;
+    display:block;
+  }
+  .price span{font-size:0.85rem;color:var(--ink);opacity:0.6;}
+  .waypoint ul{
+    list-style:none;
+    padding:0;
+    margin:0 0 24px;
+  }
+  .waypoint li{
+    font-size:0.9rem;
+    line-height:1.7;
+    opacity:0.82;
+    padding-left:16px;
+    position:relative;
+  }
+  .waypoint li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    opacity:0.5;
+  }
+  .waypoint-cta{
+    font-size:0.85rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .waypoint.featured{
+    background:var(--pine-dark);
+    color:var(--paper-card);
+    margin:-20px -24px -20px;
+    padding:20px 24px 24px;
+    border-radius:2px;
+  }
+  .waypoint.featured .waypoint-label,
+  .waypoint.featured .price span{color:#B9CFC3;}
+  .waypoint.featured .price{color:#E8DCC8;}
+  .waypoint.featured li{opacity:0.9;}
+  .waypoint.featured .waypoint-cta{border-color:var(--paper-card);}
+  .waypoint.featured .waypoint-dot{border-color:var(--pine-dark);}
+
+  /* ---------- PROOF ---------- */
+  .proof{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .proof-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    padding:30px;
+    border-radius:2px;
+  }
+  .proof-card .mono{font-size:0.78rem;color:var(--lake);margin-bottom:14px;display:block;}
+  .proof-card h3{font-size:1.3rem;margin-bottom:12px;}
+  .proof-card p{font-size:0.95rem;line-height:1.6;opacity:0.8;margin:0 0 18px;}
+  .proof-stats{
+    display:flex;
+    gap:28px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+  }
+  .proof-stats div{font-size:0.8rem;opacity:0.7;}
+  .proof-stats strong{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.3rem;
+    color:var(--pine);
+    opacity:1;
+  }
+  .proof-text h2{margin-bottom:18px;}
+  .proof-text p{font-size:1.02rem;line-height:1.65;opacity:0.82;margin-bottom:16px;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer.site{
+    background:var(--ink);
+    color:var(--paper);
+    padding:80px 0 40px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    padding-bottom:56px;
+    border-bottom:1px solid rgba(234,231,222,0.15);
+  }
+  footer.site h2{
+    color:var(--paper-card);
+    font-size:clamp(1.7rem, 3vw, 2.2rem);
+    margin-bottom:18px;
+    max-width:14ch;
+  }
+  footer.site p{
+    opacity:0.7;
+    line-height:1.6;
+    max-width:42ch;
+    margin-bottom:26px;
+  }
+  .foot-email{
+    font-size:1.1rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--rust);
+    padding-bottom:3px;
+    color:var(--paper-card);
+  }
+  .foot-list{list-style:none;padding:0;margin:0;}
+  .foot-list li{margin-bottom:14px;font-size:0.92rem;opacity:0.75;}
+  .foot-list .label{display:block;font-size:0.75rem;color:#8FA79B;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.08em;}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:28px;
+    font-size:0.82rem;
+    opacity:0.55;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .contrast-grid{grid-template-columns:1fr;}
+    .waypoints{grid-template-columns:1fr;gap:56px;}
+    .line-track::before{display:none;}
+    .waypoint-dot{display:none;}
+    .waypoint h3{margin-top:0;}
+    .proof{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="12" stroke="#2E4A3D" stroke-width="1.4"/>
+        <path d="M13 3 L13 8 M13 18 L13 23 M3 13 L8 13 M18 13 L23 13" stroke="#2E4A3D" stroke-width="1.4"/>
+        <path d="M13 6 L16 13 L13 20 L10 13 Z" fill="#9C4A2E"/>
+      </svg>
+      Northline Web
+    </div>
+    <nav class="links">
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="cta-btn">Get a quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="coord mono">N 47°28′ &nbsp;W 94°52′ &nbsp;— BEMIDJI, MN</div>
+    <h1 class="headline">Websites built <em>on the line</em> where you live.</h1>
+    <p class="sub">I build real, working sites for businesses around Lake Bemidji, Park Rapids, and the towns between. No template farm, no big-city agency that's too busy to call you back.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="cta-btn">Start a project</a>
+      <a href="#pricing" class="ghost-link">See pricing &darr;</a>
+    </div>
+  </div>
+
+  <div class="horizon-wrap">
+    <svg class="horizon-svg" viewBox="0 0 1120 260" preserveAspectRatio="none">
+      <!-- contour lines -->
+      <path class="draw-path" d="M0 210 Q 140 190 280 205 T 560 200 T 840 208 T 1120 198" stroke="#4C6B74" stroke-width="1.2" fill="none" opacity="0.55"/>
+      <path class="draw-path delay" d="M0 230 Q 160 215 300 226 T 600 222 T 900 228 T 1120 220" stroke="#2E4A3D" stroke-width="1.4" fill="none" opacity="0.7"/>
+      <path class="draw-path" d="M0 180 Q 120 158 260 172 T 540 166 T 820 174 T 1120 160" stroke="#C9C4B4" stroke-width="1" fill="none" opacity="0.6"/>
+      <!-- the north line, a straight bearing cutting across -->
+      <line class="draw-path" x1="60" y1="40" x2="1060" y2="150" stroke="#9C4A2E" stroke-width="1.6" stroke-dasharray="6 6"/>
+      <!-- compass rose -->
+      <g class="compass" transform="translate(1000,60)">
+        <circle r="22" fill="none" stroke="#1C2620" stroke-width="1"/>
+        <path d="M0 -22 L4 -6 L0 0 L-4 -6 Z" fill="#9C4A2E"/>
+        <path d="M0 22 L4 6 L0 0 L-4 6 Z" fill="#1C2620" opacity="0.5"/>
+        <text x="0" y="-28" text-anchor="middle" font-size="9" fill="#1C2620" font-family="IBM Plex Mono">N</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="contrast">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Northline</div>
+      <h2>You've got three real options. Only one of them is local.</h2>
+      <p>Every business owner weighing a new site is really choosing between three different products, priced differently for good reason.</p>
+    </div>
+    <div class="contrast-grid">
+      <div class="contrast-card reveal">
+        <span class="tag gray">DIY builder</span>
+        <h3>Cheap, and you're on your own</h3>
+        <p>A $25/month AI site builder gets you online fast. It doesn't get you a site that ranks, converts, or gets fixed when your hours change and it still shows the old ones in December.</p>
+      </div>
+      <div class="contrast-card reveal">
+        <span class="tag gray2">Regional agency</span>
+        <h3>Full-service, and too big for you</h3>
+        <p>Agencies built for tourism boards and manufacturers do great work, but a one-location shop isn't their ideal client there. You'll wait for a project manager to have time for you.</p>
+      </div>
+      <div class="contrast-card reveal">
+        <span class="tag pine">Northline Web</span>
+        <h3>Me, actually reachable</h3>
+        <p>You're paying for a working site and someone accountable when it breaks. I build it, and I'm the one who answers the phone in July when your hours change for the season.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Three stops along the line.</h2>
+      <p>Straightforward pricing, no "let's chat" black box. Pick where you start, upgrade whenever you're ready.</p>
+    </div>
+    <div class="line-track">
+      <div class="waypoints">
+        <div class="waypoint reveal">
+          <div class="waypoint-dot"></div>
+          <div class="waypoint-label mono">STOP 01</div>
+          <h3>Starter</h3>
+          <span class="price mono">$650 <span>one-time</span></span>
+          <ul>
+            <li>Up to 5 pages</li>
+            <li>Mobile-first design</li>
+            <li>Contact form</li>
+            <li>Domain &amp; launch help</li>
+          </ul>
+          <a href="#contact" class="waypoint-cta">Start here &rarr;</a>
+        </div>
+        <div class="waypoint featured reveal">
+          <div class="waypoint-dot"></div>
+          <div class="waypoint-label mono">STOP 02</div>
+          <h3>Small Business</h3>
+          <span class="price mono">$1,400 <span>one-time</span></span>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Custom design, not a template</li>
+            <li>Booking or ordering integration</li>
+            <li>Basic on-page SEO setup</li>
+          </ul>
+          <a href="#contact" class="waypoint-cta">Most popular &rarr;</a>
+        </div>
+        <div class="waypoint reveal">
+          <div class="waypoint-dot"></div>
+          <div class="waypoint-label mono">STOP 03</div>
+          <h3>Ongoing Care</h3>
+          <span class="price mono">$60 <span>/ month</span></span>
+          <ul>
+            <li>Hosting &amp; security handled</li>
+            <li>Content &amp; hour updates</li>
+            <li>Uptime monitoring</li>
+            <li>Priority phone &amp; email support</li>
+          </ul>
+          <a href="#contact" class="waypoint-cta">Add to any build &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contrast" id="work">
+  <div class="wrap">
+    <div class="proof">
+      <div class="proof-card reveal">
+        <span class="mono">LIVE PROJECT</span>
+        <h3>Verseheart</h3>
+        <p>A poetry publishing platform I built and still run day to day, threaded comments, patron accounts, contests, and all. Not a mockup, a real site with real users.</p>
+        <div class="proof-stats">
+          <div><strong>100%</strong>built by me</div>
+          <div><strong>Live</strong>and maintained</div>
+        </div>
+      </div>
+      <div class="proof-text reveal">
+        <div class="eyebrow">Proof, not a portfolio deck</div>
+        <h2>Most people quoting you a website haven't built and run one themselves.</h2>
+        <p>Verseheart is a site I built, and I still run it today. That's the same care I'd bring to yours, not a template with your logo swapped in.</p>
+        <p>When something needs fixing on your site, you're not filing a ticket into a queue. You're calling me, the person who wrote the code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Ready to get your business online, the right way?</h2>
+        <p>Tell me a little about your business and what you need. I'll get back to you within a day, not a week.</p>
+        <a href="mailto:hello@northlineweb.com" class="foot-email">hello@northlineweb.com</a>
+      </div>
+      <div>
+        <ul class="foot-list">
+          <li><span class="label">Based in</span>Bemidji, MN</li>
+          <li><span class="label">Serving</span>Bemidji, Park Rapids, Cass Lake, Walker, Blackduck, Bagley</li>
+          <li><span class="label">Response time</span>Within 1 business day</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Northline Web LLC &mdash; Bemidji, Minnesota</span>
+      <span class="mono">N 47°28′ W 94°52′</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
